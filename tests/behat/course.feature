@@ -1,3 +1,8 @@
+# This file is part of Moodle - https://moodle.org/
+#
+# @copyright  2026 Fliega {@link http://fliega.com}
+# @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
 @format @format_lumina
 Feature: Learners see a course as banner and cards
   In order to find my way through a course
