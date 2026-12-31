@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,58 +6,36 @@ Lumina Course Format
 
 ## Short summary
 
-Visual course format for Moodle: a banner with picture or video, the progress of the learner, a button to resume learning, and a picture card for each section. No setup and no other plugin needed.
+Visual course format for Moodle 4.5 to 5.3: a banner with picture or video, the progress of the learner, a button to resume learning, and a picture card for each section. No other plugin needed.
 
 ## Description
 
-Lumina Course Format replaces the long list of sections with a banner and picture cards. Learners see at once how much is done and what comes next.
+`Course format [course/format/lumina]`
 
-### What learners see
+A course page with a banner, one button and a picture for each section. Learners open the course and go on where they stopped. Part of the Lumina suite, but it needs no other plugin.
 
-- A banner with the name of the course, their progress in percent and one button to the next activity
-- A card for each section with cover, description, number of activities and progress
-- Badges for the section that comes next and for completed sections
-- The reason when a section is not open yet
+**Highlights**
 
-### What teachers can do
+- **Resume learning**: one button leads to the next activity that is not done
+- **Banner**: a wide photo or a short silent film at the top of the course
+- **Section cards**: each section with its picture, description and progress
+- **No pictures at hand**: sections without one get one of eight backgrounds
+- **Locked sections**: the card says why it is closed and what is missing
+- **Normal editing**: teachers work with the usual Moodle page and can go back to any other format
+- **With mod_lumina**: if you use the Lumina Gallery, the cards show the three newest pictures of your class
+- **With filter_lumina**: the third part of the suite turns pictures inside texts into galleries. It needs mod_lumina
 
-- Upload a picture or a silent video for the banner and add a sentence
-- Choose the cover of a card simply by putting a picture into the description of the section. Sections without a picture get one of eight backgrounds
-- Leave hidden sections out or show them as closed cards
-- Edit the course with the usual Moodle editor. Nothing new to learn
-- Go back to another course format at any time without losing sections or activities
+*Limits: The Moodle app shows its own layout. Films from video platforms cannot be used as a banner. Not yet tried on real phones or in Safari.*
 
-### The Lumina suite
+## Pictures
 
-Lumina Course Format (format_lumina) is one of three plugins that fit together. Each has its own page in this directory.
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
 
-- Lumina Gallery (mod_lumina): a shared picture wall with notes, peer reviews and blind exhibitions. Optional. With it, section cards show the newest pictures of their galleries. https://github.com/Fliega/moodle-mod_lumina
-- Lumina Filter (filter_lumina): galleries inside of pages, books, labels and forum posts. Optional. Useful for lessons with many pictures. https://github.com/Fliega/moodle-filter_lumina
-
-### Quick start
-
-1. Open the settings of a course and choose Lumina course format under Course format.
-2. Switch editing on and choose Change banner to upload a picture or a video.
-3. Put a picture into the description of each section.
-4. Switch on completion for activities, so that learners see their progress.
-
-### Permissions
-
-The plugin has no permissions of its own. Whoever may change the settings of a course can change the banner.
-
-### Privacy and GDPR
-
-The plugin stores no personal data and sends nothing to other servers. The progress comes from the completion records of Moodle.
-
-### Accessibility
-
-Each card can be reached with the keyboard. The video stays off if the device asks for less motion, and it can be stopped at any time. The course page passes the automatic checks for WCAG 2.2 AA. An audit by a person has not been done yet.
-
-### Limits
-
-- Without completion tracking, and for guests and teachers, cards appear without progress.
-- Videos have to be MP4 or WebM files. Links to video platforms are not supported.
-- The Moodle App shows the course in its own layout.
+1. Lumina Course Format. Where was I? Go on with module 3. A list of six modules becomes a banner with 45% completed, a button Resume learning, and picture cards for the modules.
+2. The start of a photography course as a learner sees it: a wide banner with 45% completed, a button to resume learning, and two finished modules as picture cards.
+3. Four modules as cards. The next one is marked, two show small pictures from their galleries, and the two without a picture of their own have a coloured background.
+4. Two closed modules as cards. One says which activity has to be completed first, the other is marked as hidden from learners.
+5. The form to change the banner of a course: one picture or video, here a sunrise over hills, with the list of accepted file types.
 
 ## Tags
 
