@@ -1,0 +1,578 @@
+/*
+ * This file is part of Moodle - https://moodle.org/
+ *
+ * Moodle is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Moodle is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * @package    format_lumina
+ * @copyright  2026 Fliega {@link http://fliega.com}
+ * @author     Fliega
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.flumina-scope {
+    --flumina-radius: 20px;
+    --flumina-ink: #0b1020;
+    --flumina-glass: rgba(11, 16, 32, 0.76);
+    --flumina-line: rgba(255, 255, 255, 0.18);
+    --flumina-accent: #ffd37a;
+    --flumina-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(15, 23, 42, 0.12);
+    --flumina-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The banner shows the name of the course. The heading of the page stays for screen readers. */
+.format-lumina:has(.flumina-hero) #page-header .page-header-headings {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.flumina-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 300px;
+    margin-bottom: 1.75rem;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--flumina-ink);
+    box-shadow: var(--flumina-shadow);
+    color: #fff;
+    isolation: isolate;
+}
+
+.flumina-hero.is-plain {
+    background:
+        radial-gradient(60% 90% at 85% 10%, rgba(255, 138, 92, 0.75), transparent 70%),
+        radial-gradient(70% 90% at 55% 0%, rgba(124, 92, 255, 0.7), transparent 70%),
+        linear-gradient(120deg, #0b1020, #1c2f63);
+}
+
+.flumina-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.flumina-hero-media img,
+.flumina-hero-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.flumina-hero-media::after {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg, rgba(6, 9, 20, 0.88), rgba(6, 9, 20, 0.52) 55%, rgba(6, 9, 20, 0.2)),
+        linear-gradient(90deg, rgba(6, 9, 20, 0.35), rgba(6, 9, 20, 0));
+    content: "";
+}
+
+.flumina-hero.is-plain .flumina-hero-media::after {
+    background: linear-gradient(0deg, rgba(6, 9, 20, 0.6), rgba(6, 9, 20, 0.15));
+}
+
+.flumina-hero-body {
+    width: 100%;
+    max-width: 46rem;
+    padding: 1.25rem;
+    padding-inline-end: 4.5rem;
+}
+
+.flumina-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.flumina-badge {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--flumina-line);
+    border-radius: 999px;
+    background: var(--flumina-glass);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.flumina-hero-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.flumina-hero-tagline {
+    max-width: 38rem;
+    margin: 0 0 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.0625rem;
+    overflow-wrap: anywhere;
+}
+
+.flumina-hero-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 26rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.flumina-bar {
+    flex: 1 1 auto;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.flumina-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--flumina-accent);
+}
+
+.flumina-resume,
+.flumina-resume:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 100%;
+    padding: 0.7rem 1.4rem 0.7rem 1.1rem;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: var(--flumina-ink);
+    text-decoration: none;
+    transition: transform 0.25s var(--flumina-ease);
+}
+
+.flumina-resume:hover,
+.flumina-resume:focus {
+    color: var(--flumina-ink);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.flumina-resume > i {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--flumina-ink);
+    color: var(--flumina-accent);
+}
+
+.flumina-resume span {
+    min-width: 0;
+}
+
+.flumina-resume strong,
+.flumina-resume small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.flumina-resume small {
+    color: #3f4a5a;
+    font-size: 0.8125rem;
+}
+
+.flumina-finished {
+    margin: 0;
+    font-weight: 600;
+}
+
+.flumina-finished i {
+    color: var(--flumina-accent);
+}
+
+.flumina-play {
+    position: absolute;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--flumina-line);
+    border-radius: 50%;
+    background: var(--flumina-glass);
+    color: #fff;
+}
+
+.flumina-play[hidden] {
+    display: none;
+}
+
+.flumina-shell {
+    margin-top: 1.75rem;
+}
+
+.flumina-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.flumina-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 330px;
+    padding: 3.4rem 0.75rem 0.75rem;
+    overflow: hidden;
+    border-radius: var(--flumina-radius);
+    background: var(--flumina-ink);
+    box-shadow: var(--flumina-shadow);
+    color: #fff;
+    isolation: isolate;
+    scroll-margin-top: 80px;
+    transition: transform 0.35s var(--flumina-ease), box-shadow 0.35s var(--flumina-ease);
+}
+
+.flumina-card:hover,
+.flumina-card:focus-within {
+    box-shadow: 0 24px 44px rgba(15, 23, 42, 0.26);
+    transform: translateY(-4px);
+}
+
+.flumina-card.is-locked:hover {
+    box-shadow: var(--flumina-shadow);
+    transform: none;
+}
+
+.flumina-cover {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.flumina-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--flumina-ease);
+}
+
+.flumina-card:hover .flumina-cover img {
+    transform: scale(1.05);
+}
+
+.flumina-card.is-locked .flumina-cover,
+.flumina-card.is-hidden .flumina-cover {
+    filter: grayscale(0.85) brightness(0.75);
+}
+
+.is-pattern-1 .flumina-cover {
+    background: radial-gradient(80% 60% at 80% 10%, #ffb37a, transparent 70%), linear-gradient(160deg, #5a3d8a, #d8627a);
+}
+
+.is-pattern-2 .flumina-cover {
+    background: radial-gradient(70% 60% at 20% 10%, #9be3c8, transparent 70%), linear-gradient(200deg, #1d5f73, #132a45);
+}
+
+.is-pattern-3 .flumina-cover {
+    background: radial-gradient(80% 60% at 70% 20%, #7fb4ff, transparent 70%), linear-gradient(150deg, #27407d, #101b3c);
+}
+
+.is-pattern-4 .flumina-cover {
+    background: radial-gradient(70% 60% at 25% 15%, #ffd166, transparent 70%), linear-gradient(160deg, #f3722c, #6b1d3c);
+}
+
+.is-pattern-5 .flumina-cover {
+    background: radial-gradient(70% 60% at 80% 15%, #f7a1c4, transparent 70%), linear-gradient(200deg, #7d2a68, #2b1a4a);
+}
+
+.is-pattern-6 .flumina-cover {
+    background: radial-gradient(80% 60% at 20% 20%, #b9f27c, transparent 70%), linear-gradient(150deg, #2f8f5b, #0f2e26);
+}
+
+.is-pattern-7 .flumina-cover {
+    background: radial-gradient(70% 60% at 75% 10%, #c9b6ff, transparent 70%), linear-gradient(160deg, #5146c7, #1a1747);
+}
+
+.is-pattern-8 .flumina-cover {
+    background: radial-gradient(80% 60% at 30% 10%, #ffe2b0, transparent 70%), linear-gradient(200deg, #b86f3c, #3a2230);
+}
+
+.flumina-states {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.flumina-state {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--flumina-line);
+    border-radius: 999px;
+    background: var(--flumina-glass);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.flumina-state.is-current {
+    border-color: transparent;
+    background: var(--flumina-accent);
+    color: var(--flumina-ink);
+}
+
+.flumina-state.is-complete {
+    border-color: transparent;
+    background: #166534;
+}
+
+.flumina-strip {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0.25rem 0.6rem;
+}
+
+.flumina-strip a {
+    display: block;
+    width: 58px;
+    height: 58px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    border-radius: 12px;
+    background: var(--flumina-ink);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s var(--flumina-ease);
+}
+
+.flumina-strip a:hover {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.flumina-strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The glass lies behind the text as an element of its own. A filter on the panel would keep the link inside of it. */
+.flumina-panel {
+    display: grid;
+}
+
+.flumina-glass,
+.flumina-body {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.flumina-glass {
+    z-index: -1;
+    border: 1px solid var(--flumina-line);
+    border-radius: 15px;
+    background: var(--flumina-glass);
+    backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.flumina-body {
+    padding: 0.9rem 1rem 1rem;
+}
+
+.flumina-eyebrow {
+    margin: 0 0 0.15rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.flumina-name {
+    margin: 0;
+    color: #fff;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.flumina-link,
+.flumina-link:hover,
+.flumina-link:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+.flumina-link:focus,
+.flumina-link:focus-visible {
+    background: none;
+    box-shadow: none;
+    outline: 0;
+}
+
+.flumina-link::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--flumina-radius);
+    content: "";
+}
+
+.flumina-link:focus-visible::after {
+    box-shadow: inset 0 0 0 3px var(--flumina-ink), inset 0 0 0 6px var(--flumina-accent);
+}
+
+.flumina-text {
+    display: -webkit-box;
+    margin: 0.35rem 0 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.flumina-availability {
+    position: relative;
+    z-index: 2;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.flumina-availability a,
+.flumina-availability a:hover {
+    color: var(--flumina-accent);
+}
+
+.flumina-availability ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}
+
+.flumina-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+}
+
+.flumina-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.flumina-count {
+    margin: 0.6rem 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.8125rem;
+}
+
+.flumina-empty {
+    padding: 3rem 1rem;
+    border: 2px dashed var(--bs-border-color, #dee2e6);
+    border-radius: var(--flumina-radius);
+    text-align: center;
+}
+
+.flumina-edit {
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .flumina-hero {
+        min-height: 360px;
+    }
+
+    .flumina-hero-body {
+        padding: 2rem;
+    }
+
+    .flumina-hero-title {
+        font-size: 2.1rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .flumina-hero {
+        min-height: 420px;
+    }
+
+    .flumina-hero-body {
+        padding: 2.5rem;
+    }
+
+    .flumina-hero-title {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .flumina-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flumina-hero-body {
+        padding-inline-end: 1.25rem;
+    }
+
+    .flumina-card {
+        min-height: 280px;
+    }
+
+    .flumina-hero .flumina-play {
+        inset-block: 1rem auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flumina-card,
+    .flumina-cover img,
+    .flumina-strip a,
+    .flumina-resume {
+        transition: none;
+    }
+
+    .flumina-card:hover,
+    .flumina-card:focus-within,
+    .flumina-card:hover .flumina-cover img,
+    .flumina-strip a:hover,
+    .flumina-resume:hover {
+        transform: none;
+    }
+}

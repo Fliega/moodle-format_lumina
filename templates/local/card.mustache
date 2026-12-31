@@ -1,0 +1,85 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_lumina/local/card
+
+    Card of a section.
+
+    Context variables:
+    * id, number, name, eyebrow, text, url - The section. Without url it cannot be opened
+    * cover, pattern - Picture, or the number of a generated background
+    * locked, availability, hidden, highlighted, current, complete - State. availability is HTML of the core
+    * activities, oneactivity, tracked, done, total, percent - Numbers
+    * strip, hasstrip - New pictures of galleries
+
+    Example context (json):
+    {
+        "id": 7,
+        "number": 2,
+        "name": "Composition",
+        "eyebrow": "Module 2",
+        "text": "Lines, thirds and frames.",
+        "url": "https://example.com/course/section.php?id=7",
+        "cover": "",
+        "pattern": 2,
+        "locked": false,
+        "availability": "",
+        "hidden": false,
+        "highlighted": false,
+        "current": true,
+        "complete": false,
+        "activities": 4,
+        "oneactivity": false,
+        "tracked": true,
+        "done": 3,
+        "total": 4,
+        "percent": 75,
+        "strip": [],
+        "hasstrip": false
+    }
+}}
+<article class="flumina-card is-pattern-{{pattern}}{{#locked}} is-locked{{/locked}}{{#current}} is-current{{/current}}{{#hidden}} is-hidden{{/hidden}}" id="section-{{number}}" data-section="{{number}}">
+    <div class="flumina-cover" aria-hidden="true">{{#cover}}<img src="{{cover}}" alt="" loading="lazy">{{/cover}}</div>
+    <p class="flumina-states">
+        {{#current}}<span class="flumina-state is-current"><i class="fa fa-play" aria-hidden="true"></i> {{#str}}currentsection, format_lumina{{/str}}</span>{{/current}}
+        {{#highlighted}}<span class="flumina-state is-current"><i class="fa fa-star" aria-hidden="true"></i> {{#str}}highlighted{{/str}}</span>{{/highlighted}}
+        {{#complete}}<span class="flumina-state is-complete"><i class="fa fa-check" aria-hidden="true"></i> {{#str}}complete, format_lumina{{/str}}</span>{{/complete}}
+        {{#hidden}}<span class="flumina-state"><i class="fa fa-eye-slash" aria-hidden="true"></i> {{#str}}hiddensection, format_lumina{{/str}}</span>{{/hidden}}
+        {{#locked}}<span class="flumina-state"><i class="fa fa-lock" aria-hidden="true"></i> {{#str}}locked, format_lumina{{/str}}</span>{{/locked}}
+    </p>
+    {{#hasstrip}}
+    <div class="flumina-strip" role="group" aria-label="{{#str}}strip, format_lumina{{/str}}">
+        {{#strip}}<a href="{{url}}"><img src="{{thumb}}" alt="{{alt}}" loading="lazy"></a>{{/strip}}
+    </div>
+    {{/hasstrip}}
+    <div class="flumina-panel">
+        <div class="flumina-glass"></div>
+        <div class="flumina-body">
+            {{#eyebrow}}<p class="flumina-eyebrow">{{eyebrow}}</p>{{/eyebrow}}
+            <h3 class="flumina-name">{{#url}}<a class="flumina-link" href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}</h3>
+            {{#text}}<p class="flumina-text">{{text}}</p>{{/text}}
+            {{#availability}}<div class="flumina-availability">{{{availability}}}</div>{{/availability}}
+            {{#tracked}}
+            <div class="flumina-progress">
+                <div class="flumina-bar" role="progressbar" aria-label="{{#str}}progress, format_lumina{{/str}}: {{name}}" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{percent}}%"></span></div>
+                <span class="flumina-pill">{{#str}}percentcompleted, format_lumina, {{percent}}{{/str}}</span>
+            </div>
+            {{/tracked}}
+            {{^tracked}}{{#activities}}<p class="flumina-count">{{#oneactivity}}{{#str}}activity, format_lumina{{/str}}{{/oneactivity}}{{^oneactivity}}{{#str}}activities, format_lumina, {{activities}}{{/str}}{{/oneactivity}}</p>{{/activities}}{{/tracked}}
+        </div>
+    </div>
+</article>
