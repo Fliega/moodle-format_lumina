@@ -12,14 +12,14 @@ Feature: Learners see a course as banner and cards
   Background:
     Given the following "users" exist:
       | username | firstname | lastname  | email               |
-      | mara     | Mara      | Lindqvist | mara@example.com    |
+      | marabrindlewood | Mara      | Lindqvist | mara@example.com    |
       | ann      | Ann       | Mensah    | ann@example.com     |
     And the following "courses" exist:
       | fullname        | shortname | format | numsections | enablecompletion | initsections |
       | Light & shadow  | LIGHT     | lumina | 3           | 1                | 1            |
     And the following "course enrolments" exist:
       | user | course | role           |
-      | mara | LIGHT  | editingteacher |
+      | marabrindlewood | LIGHT  | editingteacher |
       | ann  | LIGHT  | student        |
     And the following "activities" exist:
       | activity | course | name          | section | completion |
@@ -44,7 +44,7 @@ Feature: Learners see a course as banner and cards
 
   @javascript @accessibility
   Scenario: A teacher changes the banner text and the picture
-    Given I am on the "LIGHT" "course editing" page logged in as "mara"
+    Given I am on the "LIGHT" "course editing" page logged in as "marabrindlewood"
     And I expand all fieldsets
     And I set the field "Sentence for the banner" to "Six weeks of looking & seeing"
     And I press "Save and display"
@@ -61,7 +61,7 @@ Feature: Learners see a course as banner and cards
 
   @javascript
   Scenario: A hidden module becomes a closed card
-    Given I am on the "LIGHT" "course editing" page logged in as "mara"
+    Given I am on the "LIGHT" "course editing" page logged in as "marabrindlewood"
     And I expand all fieldsets
     And I set the field "Hidden modules" to "Learners see a closed card"
     And I press "Save and display"
@@ -71,3 +71,18 @@ Feature: Learners see a course as banner and cards
     When I am on the "LIGHT" "course" page logged in as "ann"
     Then I should see "Not available" in the ".flumina-cards" "css_element"
     And "Section 2" "link" should not exist in the ".flumina-cards" "css_element"
+
+  @javascript
+  Scenario: A teacher comes back to the banner form after a long break
+    Given I am on the "LIGHT" "course" page logged in as "marabrindlewood"
+    And I turn editing mode on
+    And I click on "Change banner" "link"
+    And the session of "marabrindlewood" ends beside the course page
+    When I press "Save changes"
+    And I set the field "Username" to "marabrindlewood"
+    And I set the field "Password" to "marabrindlewood"
+    And I press "Log in"
+    Then I should see "Change banner" in the "#region-main" "css_element"
+    And I should see "Picture or video"
+    And I press "Save changes"
+    And I should see "Light & shadow" in the "page-header" "region"

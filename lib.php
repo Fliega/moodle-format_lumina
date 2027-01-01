@@ -168,7 +168,8 @@ class format_lumina extends core_courseformat\base {
      */
     public function course_format_options($foreditform = false) {
         $options = [
-            'tagline' => ['default' => '', 'type' => PARAM_TEXT],
+            // Shown as plain text only. PARAM_TEXT would cut "p<0.05" after the p.
+            'tagline' => ['default' => '', 'type' => PARAM_RAW_TRIMMED],
             'showstrip' => ['default' => 1, 'type' => PARAM_BOOL],
             'hiddensections' => ['default' => 1, 'type' => PARAM_INT],
         ];
