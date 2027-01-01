@@ -28,6 +28,13 @@ vendor/bin/phpunit --testsuite format_lumina_testsuite
 php admin/tool/behat/cli/run.php --tags=@format_lumina
 ```
 
+The tests of the JavaScript need only Node 22.15 or newer, no Moodle and no other package. From the folder of the plugin, in a clone
+of the repository:
+
+```bash
+node --test 'tests/js/*.test.mjs'
+```
+
 All tests pass without skipped tests if the Lumina Gallery is installed as well.
 
 ## Short round (about 15 minutes)
@@ -54,15 +61,22 @@ All tests pass without skipped tests if the Lumina Gallery is installed as well.
 - [ ] TP-26 Gallery in a section: the card shows its three newest pictures. A picture that waits for approval is not among them.
       *Automatic: test_strip*
 - [ ] TP-27 Name of the course `A & B <2026>`: written like this in banner and browser tab.
+- [ ] TP-28 "Significant if p<0.05" as sentence of the banner and in the description of a section: shown whole. *Automatic:
+      test_lines*
+- [ ] TP-29 Gallery with separate groups: two learners see different pictures on the card. *Automatic: test_strip_readers*
 
 ## Banner
 
-- [ ] TP-30 Video: starts without sound, can be stopped, and starts again.
-- [ ] TP-31 With *less motion* set in the operating system the video does not start by itself.
+- [ ] TP-30 Video: starts without sound, can be stopped, and starts again. *Automatic: hero.test.mjs*
+- [ ] TP-31 With *less motion* set in the operating system the video does not start by itself. *Automatic: hero.test.mjs*
 - [ ] TP-32 Video with a picture: the picture is there until the video runs.
 - [ ] TP-33 Neither picture nor video: the picture of the course, or a background if there is none.
 - [ ] TP-34 A learner opens the address of the form (`banner.php?id=...`): refused.
 - [ ] TP-35 Back up and restore the course: the banner is in the copy. *Automatic: test_backup*
+- [ ] TP-36 Open *Change banner*, log out in another tab, save and log in: the form of this course is there again and saves.
+      *Automatic: course.feature*
+- [ ] TP-37 Open the address of the banner picture as somebody from outside of the course, and as a learner once the course
+      is hidden: refused. *Automatic for people from outside: test_pluginfile_access*
 
 ## Appearance
 

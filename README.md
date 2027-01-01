@@ -62,19 +62,20 @@ neither of them.
 ## Quality
 
 <details>
-<summary>25 unit tests, and a course with 60 learners that opens in 0.2 to 0.4 seconds for one person. Not tried on real phones or with a full class at once.</summary>
+<summary>34 unit tests, and a course with 60 learners that opens in 0.2 to 0.4 seconds for one person. Not tried on real phones or with a full class at once.</summary>
 
 <br>
 
-| What | How much (version 1.0.0) |
+| What | How much (version 1.0.1; the rows marked * were measured with 1.0.0) |
 |---|---|
-| Unit tests | 25 tests with 86 checks, on Moodle 4.5, 5.0 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4 |
-| Browser tests | 4 scenarios with 51 steps, on Moodle 4.5 and 5.3 in Chrome and Firefox, and on 5.0 in Chrome |
-| Accessibility | Automatic WCAG 2.2 AA checks of the course page, within the browser tests |
-| Trial with a full course | 60 learners, six sections, four galleries with 470 pictures, on Moodle 4.5, 5.0 and 5.3 |
-| Speed in this trial | The course page opens in 0.2 to 0.4 seconds for one person |
-| Without the Lumina Gallery | Course pages and settings tried on Moodle 5.0 after the gallery was removed |
-| Appearance | Looked at from 390 to 1920 pixels wide, in light and dark mode and in a language written from right to left, and with the Classic theme of Moodle 4.5 |
+| Unit tests | 34 tests with 109 checks, Moodle 4.5 and 5.3, each on PostgreSQL and MariaDB |
+| Browser tests | 5 scenarios with 67 steps in Chrome on Moodle 4.5 and 5.3, with accessibility checks; in Firefox with version 1.0.0 |
+| JavaScript | 8 tests of the scripts of the page with Node |
+| Accessibility * | Automatic WCAG 2.2 AA checks of the course page, within the browser tests |
+| Trial with a full course * | 60 learners, six sections, four galleries with 470 pictures, on Moodle 4.5, 5.0 and 5.3 |
+| Speed in this trial * | The course page opens in 0.2 to 0.4 seconds for one person |
+| Without the Lumina Gallery * | Course pages and settings tried on Moodle 5.0 after the gallery was removed |
+| Appearance * | Looked at from 390 to 1920 pixels wide, in light and dark mode and in a language written from right to left, and with the Classic theme of Moodle 4.5 |
 
 Safari was tried with its engine WebKit only. Not tested: real phones and tablets, a screen reader used by a person, and a full
 class at the same moment. The [test plan](docs/TEST_PLAN.md) has the cases for a trial on your own site.

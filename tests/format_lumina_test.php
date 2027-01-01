@@ -106,6 +106,26 @@ final class format_lumina_test extends \advanced_testcase {
     }
 
     /**
+     * The address of the banner helps nobody into a course that is closed for them.
+     */
+    public function test_pluginfile_access(): void {
+        $data = $this->getDataGenerator();
+        $open = $this->course();
+        $context = \core\context\course::instance($open->id);
+        foreach ([$data->create_user(), guest_user()] as $user) {
+            $this->setUser($user);
+            try {
+                format_lumina_pluginfile($open, null, $context, 'media', [0, 'missing.jpg'], false);
+                $this->fail('The course was open.');
+            } catch (\moodle_exception $error) {
+                $this->assertContains($error->errorcode, ['redirecterrordetected', 'requireloginerror', 'unsupportedredirect']);
+            }
+        }
+        $this->setUser($data->create_and_enrol($open));
+        $this->assertFalse(format_lumina_pluginfile($open, null, $context, 'media', [0, 'missing.jpg'], false));
+    }
+
+    /**
      * The banner and the settings go into a copy of the course. A course that has a banner keeps it.
      */
     public function test_backup(): void {

@@ -83,7 +83,7 @@ class course_shell implements \core\output\renderable, \core\output\templatable 
             'id' => \core\output\html_writer::random_id('flumina'),
             'title' => format_string($course->fullname, true, $options),
             'shortname' => format_string($course->shortname, true, $options),
-            'tagline' => $tagline !== '' ? format_string($tagline, true, $options) : $this->excerpt((string) $course->summary, 180),
+            'tagline' => $tagline !== '' ? $this->line($tagline) : $this->excerpt((string) $course->summary, 180),
             'modules' => $modules,
             'onemodule' => $modules === 1,
             'tracked' => $journey->tracked && $journey->total > 0,
@@ -181,10 +181,22 @@ class course_shell implements \core\output\renderable, \core\output\templatable 
         // Filters could need scripts, and a cut text could end inside of their output, so tags like {mlang} are filtered as a line.
         $html = preg_replace('~<(br|/p|/div|/li|/h[1-6])\b[^>]*>~i', ' ', $html);
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
-        $text = format_string(trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text)), true, [
+        return shorten_text($this->line(trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text))), $length);
+    }
+
+    /**
+     * Filters a line and returns it as plain text. The template escapes it.
+     *
+     * A "<" that starts no tag, as in "p<0.05", is protected: format_string() would cut the text there.
+     *
+     * @param string $text
+     * @return string
+     */
+    private function line(string $text): string {
+        $text = format_string(preg_replace('~<(?![a-z/!?])~i', '&lt;', $text), true, [
             'context' => $this->context,
             'escape' => false,
         ]);
-        return shorten_text($text, $length);
+        return str_replace('&lt;', '<', $text);
     }
 }

@@ -303,4 +303,99 @@ final class course_page_test extends \advanced_testcase {
             }
         }
     }
+
+    /**
+     * Texts of teachers, and what people read on the page.
+     *
+     * @return array
+     */
+    public static function lines(): array {
+        return [
+            'statistics' => ['Significant if p<0.05 & n>30', 'Significant if p<0.05 & n>30'],
+            'heart' => ['We <3 light', 'We <3 light'],
+            'tags' => ['See <b>more</b><script>alert(1)</script>', 'See morealert(1)'],
+            'quotes' => ["Ann's \"first\" course", "Ann's \"first\" course"],
+            'zero' => ['0', '0'],
+        ];
+    }
+
+    /**
+     * The sentence of the banner and the descriptions are shown whole, without tags.
+     *
+     * @dataProvider lines
+     * @param string $text
+     * @param string $shown
+     */
+    public function test_lines(string $text, string $shown): void {
+        update_course((object) ['id' => $this->course->id, 'tagline' => $text]);
+        $this->assertSame($shown, $this->shell()['hero']['tagline']);
+        // The editor writes "<" as an entity.
+        $html = '<p>' . str_replace('<', '&lt;', $shown) . '</p>';
+        update_course((object) ['id' => $this->course->id, 'tagline' => '', 'summary' => $html, 'summaryformat' => FORMAT_HTML]);
+        $this->section(1, ['summary' => $html, 'summaryformat' => FORMAT_HTML]);
+        $page = $this->shell();
+        $this->assertSame([$shown, $shown], [$page['hero']['tagline'], $page['cards'][0]['text']]);
+    }
+
+    /**
+     * Texts in two languages are shown in the language of the reader.
+     */
+    public function test_languages(): void {
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        $text = '<span lang="en" class="multilang">See p<0.05</span><span lang="de" class="multilang">Sehen</span>';
+        update_course((object) ['id' => $this->course->id, 'tagline' => $text]);
+        $this->assertSame('See p<0.05', $this->shell()['hero']['tagline']);
+    }
+
+    /**
+     * Cards show from a gallery what this learner would see there: no other group, no name of a blind exhibition.
+     */
+    public function test_strip_readers(): void {
+        $data = $this->getDataGenerator();
+        $generator = $data->get_plugin_generator('mod_lumina');
+        $gallery = $generator->create_instance(['course' => $this->course->id, 'section' => 3, 'groupmode' => SEPARATEGROUPS]);
+        $other = $data->create_and_enrol($this->course, 'student', ['lastname' => 'Brindlewood']);
+        foreach (['Mine' => $this->student, 'Theirs' => $other] as $title => $person) {
+            groups_add_member($data->create_group(['courseid' => $this->course->id])->id, $person->id);
+            $generator->create_item(['luminaid' => $gallery->id, 'userid' => $person->id, 'title' => $title]);
+        }
+        $this->assertSame(['Mine'], array_column($this->shell()['cards'][2]['strip'], 'alt'));
+        $this->assertSame(['Theirs'], array_column($this->shell($other)['cards'][2]['strip'], 'alt'));
+        $this->assertSame([], $this->shell($data->create_and_enrol($this->course))['cards'][2]['strip']);
+        $blind = $generator->create_instance(['course' => $this->course->id, 'section' => 4, 'mode' => 'blind']);
+        $generator->create_item(['luminaid' => $blind->id, 'userid' => $other->id, 'title' => 'Quiet']);
+        $strip = $this->shell()['cards'][3]['strip'];
+        $this->assertCount(1, $strip);
+        $this->assertStringNotContainsString('Brindlewood', json_encode($strip));
+        // A hidden gallery in an open section, and a closed section.
+        set_coursemodule_visible($gallery->cmid, 0);
+        course_get_format($this->course->id)->update_course_format_options(['hiddensections' => 0]);
+        $this->section(4, ['visible' => 0]);
+        $cards = $this->shell()['cards'];
+        $this->assertSame([[], [], true], [$cards[2]['strip'], $cards[3]['strip'], $cards[3]['locked']]);
+    }
+
+    /**
+     * A full course needs the same number of queries for its activities as a small one.
+     */
+    public function test_many_activities(): void {
+        global $DB;
+        $reads = [];
+        foreach ([0, 40] as $more) {
+            for ($i = 0; $i < $more; $i++) {
+                $this->getDataGenerator()->create_module('page', [
+                    'course' => $this->course->id,
+                    'section' => 1 + $i % 4,
+                    'completion' => COMPLETION_TRACKING_MANUAL,
+                ]);
+            }
+            $this->shell();
+            $before = $DB->perf_get_reads();
+            $total = $this->shell()['hero']['total'];
+            $reads[] = $DB->perf_get_reads() - $before;
+        }
+        $this->assertSame(43, $total);
+        $this->assertLessThanOrEqual($reads[0] + 2, $reads[1]);
+    }
 }
